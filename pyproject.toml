@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "weblocurlfix"
+version = "0.1.0"
+description = "链匣：本机 .webloc / .url 预览与格式转换 CLI"
+readme = "README.md"
+requires-python = ">=3.13"
+# 运行时无第三方依赖。产品许可见根目录 LICENSE（MIT）。
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+weblocurlfix = "weblocurlfix.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["weblocurlfix*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
